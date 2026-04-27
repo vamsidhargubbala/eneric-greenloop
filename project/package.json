@@ -1,0 +1,22 @@
+{
+  "name": "eneric-greenloop",
+  "version": "1.0.0",
+  "description": "Carbon-Conscious EPC Dashboard with Vercel Speed Insights",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Static HTML project - no build needed'",
+    "dev": "npx serve .",
+    "lint": "echo 'HTML project - manual lint verification'"
+  },
+  "keywords": [
+    "esg",
+    "carbon",
+    "dashboard",
+    "speed-insights"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
