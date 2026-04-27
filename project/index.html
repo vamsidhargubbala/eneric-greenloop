@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eneric GreenLoop™ ESG Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<div class="max-w-6xl mx-auto p-6">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-4">
+      <img src="logo.png" class="h-12" />
+      <div>
+        <h1 class="text-2xl font-bold text-green-700">Eneric GreenLoop™</h1>
+        <p class="text-sm text-gray-500">Carbon-Conscious EPC Dashboard</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+
+    <div class="bg-white p-4 rounded shadow">
+      <p class="text-sm text-gray-500">Total Emissions</p>
+      <h2 class="text-xl font-bold text-red-500">11,100 tCO₂</h2>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow">
+      <p class="text-sm text-gray-500">Carbon Reduced</p>
+      <h2 class="text-xl font-bold text-yellow-500">3,250 tCO₂</h2>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow">
+      <p class="text-sm text-gray-500">Carbon Offset</p>
+      <h2 class="text-xl font-bold text-green-600">7,850 tCO₂</h2>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow">
+      <p class="text-sm text-gray-500">Neutralization</p>
+      <h2 class="text-xl font-bold text-blue-600">70%</h2>
+    </div>
+
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-cols-2 gap-6 mb-6">
+
+    <!-- Bar Chart -->
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-semibold mb-2">Carbon Comparison</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="bg-white p-4 rounded shadow">
+      <h3 class="font-semibold mb-2">Carbon Flow</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="font-semibold mb-3">Project ESG Summary</h3>
+
+    <table class="w-full text-sm">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="p-2">Project</th>
+          <th>Type</th>
+          <th>Emitted</th>
+          <th>Offset</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+
+      <tbody class="text-center">
+        <tr class="border-t">
+          <td class="p-2">Solar 100MW</td>
+          <td>Solar</td>
+          <td>10,000</td>
+          <td>7,000</td>
+          <td class="text-green-700 font-bold">Gold</td>
+        </tr>
+
+        <tr class="border-t">
+          <td class="p-2">TL 50km</td>
+          <td>Transmission</td>
+          <td>1,100</td>
+          <td>850</td>
+          <td class="text-yellow-600 font-bold">Silver</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Charts Script -->
+<script>
+
+const barCtx = document.getElementById('barChart');
+
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Solar 100MW', 'TL 50km'],
+    datasets: [
+      {
+        label: 'Emitted',
+        data: [10000, 1100],
+        backgroundColor: '#ef4444'
+      },
+      {
+        label: 'Reduced',
+        data: [3000, 250],
+        backgroundColor: '#facc15'
+      },
+      {
+        label: 'Offset',
+        data: [7000, 850],
+        backgroundColor: '#22c55e'
+      }
+    ]
+  }
+});
+
+const pieCtx = document.getElementById('pieChart');
+
+new Chart(pieCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Reduced', 'Offset'],
+    datasets: [{
+      data: [3250, 7850],
+      backgroundColor: ['#facc15', '#22c55e']
+    }]
+  }
+});
+
+</script>
+
+</body>
+</html>
